@@ -1,0 +1,9 @@
+Package: com.zuotian.iconsizeex
+Name: 图标大小扩展
+Version: 0.0.1
+Architecture: iphoneos-arm64e
+Description: Guarded visual icon scaling for WeChat tab bar, long-press menu and list icons.
+Maintainer: ZuoTian
+Author: ZuoTian
+Section: Tweaks
+Depends: mobilesubstrate
