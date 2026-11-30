@@ -253,14 +253,14 @@ if (cls && [cls isSubclassOfClass:UIView.class]) { \
  BOOL w = ISEHook(cls, "didMoveToWindow", (IMP)NAME##Move, &NAME##MoveOld); \
  BOOL r = ISEHook(cls, "prepareForReuse", (IMP)NAME##Reuse, &NAME##ReuseOld); \
  ISEHooks[@CLASS] = @{ @"classPresent":@YES, @"layout":@(l), @"window":@(w), @"reuse":@(r) }; \
-} else { ISEHooks[@CLASS] = @{ @"classPresent":@NO, @"layout":@NO, @"window":@NO, @"reuse":@NO }; } } while(0)
+} else { ISEHooks[@CLASS] = @{ @"classPresent":@NO, @"layout":@NO, @"window":@NO, @"reuse":@NO }; } } while(0);
 void ISEStartRuntime(void) {
     if (![NSThread isMainThread]) { dispatch_async(dispatch_get_main_queue(), ^{ ISEStartRuntime(); }); return; }
     if (!ISEOwners) ISEOwners = [NSHashTable weakObjectsHashTable];
     if (!ISEHooks) ISEHooks = [NSMutableDictionary dictionary];
-    ISE_INSTALL("MMTabBarItemView", ISEBottom)
-    ISE_INSTALL("MMMenuItemView", ISEMenu)
-    ISE_INSTALL("MMTableViewCell", ISEGlobal)
+    ISE_INSTALL("MMTabBarItemView", ISEBottom);
+    ISE_INSTALL("MMMenuItemView", ISEMenu);
+    ISE_INSTALL("MMTableViewCell", ISEGlobal);
 }
 void ISERefreshVisibleTargets(void) {
     if (![NSThread isMainThread]) { dispatch_async(dispatch_get_main_queue(), ^{ ISERefreshVisibleTargets(); }); return; }
